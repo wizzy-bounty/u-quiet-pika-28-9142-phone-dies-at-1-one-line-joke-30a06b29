@@ -6,9 +6,13 @@ JOKE = (
 )
 
 
+def validate_entry(text):
+    if not 1 <= len(text) <= 140:
+        raise ValueError("entry must be 1-140 characters, got %d" % len(text))
+
+
 def main():
-    if not 1 <= len(JOKE) <= 140:
-        raise ValueError("entry must be 1-140 characters, got %d" % len(JOKE))
+    validate_entry(JOKE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
